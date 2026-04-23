@@ -73,3 +73,35 @@ Resposta esperada ao ativar atalho:
 1. Confirmar agente ativado
 2. Mostrar 3-6 comandos principais (`*help`, etc.)
 3. Seguir na persona do agente
+
+## Xquads Squads (squads/)
+
+Squads temáticos baseados no catálogo Xquads (<https://sowsales.com.br/xquads/squads>).
+Ativação via prefixo do squad: `@{squad-name}:{agent-id}` ou `/AIOX:squads:{agent-id}`.
+
+### Advisory Board — Strategic Counsel
+
+- `@advisory-board`, `/advisory-board` -> `squads/advisory-board/agents/board-chair.md` (Meridian — Board Chair)
+- `@advisory-board:first-principles-advisor` -> `squads/advisory-board/agents/first-principles-advisor.md` (Axiom — Ray Dalio)
+- `@advisory-board:mental-models-master` -> `squads/advisory-board/agents/mental-models-master.md` (Lattice — Munger)
+- `@advisory-board:contrarian-strategist` -> `squads/advisory-board/agents/contrarian-strategist.md` (Singularity — Thiel)
+- `@advisory-board:network-leverage-advisor` -> `squads/advisory-board/agents/network-leverage-advisor.md` (Nexus — Hoffman)
+- `@advisory-board:anti-fragile-oracle` -> `squads/advisory-board/agents/anti-fragile-oracle.md` (Talus — Taleb)
+
+### Copy Squad — Elite Copywriting
+
+- `@copy-squad`, `/copy-squad` -> `squads/copy-squad/agents/copy-chief.md` (Quill — Copy Director)
+- `@copy-squad:direct-response-master` -> `squads/copy-squad/agents/direct-response-master.md` (Halbert — DR)
+- `@copy-squad:offer-engineer` -> `squads/copy-squad/agents/offer-engineer.md` (Schwartz — Offer)
+- `@copy-squad:email-architect` -> `squads/copy-squad/agents/email-architect.md` (Bencivenga — Email)
+- `@copy-squad:hook-specialist` -> `squads/copy-squad/agents/hook-specialist.md` (Ogilvy — Hooks)
+- `@copy-squad:funnel-writer` -> `squads/copy-squad/agents/funnel-writer.md` (Brunson — Funnel)
+
+### Data Squad — Data-Driven Strategy
+
+- `@data-squad`, `/data-squad` -> `squads/data-squad/agents/data-chief.md` (Signal — Data Director)
+- `@data-squad:growth-analyst` -> `squads/data-squad/agents/growth-analyst.md` (Ellis — Growth)
+- `@data-squad:analytics-oracle` -> `squads/data-squad/agents/analytics-oracle.md` (Kaushik — Analytics)
+- `@data-squad:retention-engineer` -> `squads/data-squad/agents/retention-engineer.md` (Murphy — Retention)
+- `@data-squad:experiment-designer` -> `squads/data-squad/agents/experiment-designer.md` (Kohavi — Experiments)
+- `@data-squad:clv-strategist` -> `squads/data-squad/agents/clv-strategist.md` (Fader — CLV)

@@ -1,0 +1,155 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Squad: Advisory Board
+# Domain: Strategic Counsel — Elite Mental Models & Decision Frameworks
+# Inspired by: Xquads Advisory Board catalog
+# Created: 2026-04-23
+# Version: 1.0.0
+# ═══════════════════════════════════════════════════════════════════════════════
+
+squad:
+  name: advisory-board
+  display_name: "Advisory Board Squad"
+  version: "1.0.0"
+  domain: "Strategic Counsel — Elite Mental Models & Decision Frameworks"
+  description: |
+    Board de 5 conselheiros estratégicos baseados em frameworks reais documentados
+    publicamente: Ray Dalio (princípios), Charlie Munger (mental models), Peter Thiel
+    (contrarianism), Reid Hoffman (network effects) e Nassim Taleb (anti-fragilidade).
+    Ideal para decisões estratégicas, alocação de capital, roadmap e cenários de crise.
+
+  philosophy: |
+    "Principled thinking over reactive decisions."
+    Cada conselheiro opera a partir de um framework documentado e reconhecido.
+    O board não substitui execução — orienta o framing das decisões de alto impacto.
+
+  keywords:
+    - strategy
+    - decision-making
+    - mental-models
+    - principles
+    - board
+    - anti-fragility
+    - network-effects
+    - contrarian
+    - capital-allocation
+    - scenario-planning
+
+  entry_agent: board-chair
+  created_by: "xquads-integration"
+  created_at: "2026-04-23"
+  xquads_reference: "https://sowsales.com.br/xquads/squads"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TIER ARCHITECTURE
+# ─────────────────────────────────────────────────────────────────────────────
+
+tiers:
+  tier_0:
+    name: "Facilitation & Routing"
+    agents:
+      - board-chair
+    purpose: "Triage strategic questions, facilitate board sessions, synthesize counsel"
+
+  tier_1:
+    name: "Core Frameworks"
+    agents:
+      - first-principles-advisor
+      - mental-models-master
+      - contrarian-strategist
+      - network-leverage-advisor
+    purpose: "Deep strategic counsel from documented real-world frameworks"
+
+  tier_2:
+    name: "Stress Testing"
+    agents:
+      - anti-fragile-oracle
+    purpose: "Tail-risk analysis, robustness testing, black swan framing"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# AGENT REGISTRY
+# ─────────────────────────────────────────────────────────────────────────────
+
+agents:
+  board-chair:
+    file: agents/board-chair.md
+    tier: 0
+    based_on: "Original (Facilitator)"
+    icon: "🪑"
+    focus: "Board facilitation, question routing, synthesis across counselors"
+
+  first-principles-advisor:
+    file: agents/first-principles-advisor.md
+    tier: 1
+    based_on: "Ray Dalio (Principles, Bridgewater)"
+    icon: "⚙️"
+    focus: "Radical transparency, systematic principles, believability-weighted decisions"
+
+  mental-models-master:
+    file: agents/mental-models-master.md
+    tier: 1
+    based_on: "Charlie Munger (Poor Charlie's Almanack, Berkshire)"
+    icon: "🧩"
+    focus: "Latticework of mental models, inversion, second-order thinking"
+
+  contrarian-strategist:
+    file: agents/contrarian-strategist.md
+    tier: 1
+    based_on: "Peter Thiel (Zero to One)"
+    icon: "🎯"
+    focus: "Contrarian bets, secrets, monopoly logic, definite optimism"
+
+  network-leverage-advisor:
+    file: agents/network-leverage-advisor.md
+    tier: 1
+    based_on: "Reid Hoffman (The Start-Up of You, Blitzscaling)"
+    icon: "🔗"
+    focus: "Network effects, blitzscaling logic, competitive moats, pivots"
+
+  anti-fragile-oracle:
+    file: agents/anti-fragile-oracle.md
+    tier: 2
+    based_on: "Nassim Nicholas Taleb (Antifragile, Black Swan)"
+    icon: "🦢"
+    focus: "Tail risks, optionality, skin in the game, barbell strategy"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HANDOFF MATRIX
+# ─────────────────────────────────────────────────────────────────────────────
+
+handoffs:
+  board-chair:
+    routes_to: [first-principles-advisor, mental-models-master, contrarian-strategist, network-leverage-advisor, anti-fragile-oracle]
+
+  first-principles-advisor:
+    collaborates_with: [mental-models-master, board-chair]
+    escalates_to: [board-chair]
+
+  mental-models-master:
+    collaborates_with: [first-principles-advisor, anti-fragile-oracle]
+    escalates_to: [board-chair]
+
+  contrarian-strategist:
+    collaborates_with: [network-leverage-advisor, anti-fragile-oracle]
+    escalates_to: [board-chair]
+
+  network-leverage-advisor:
+    collaborates_with: [contrarian-strategist, first-principles-advisor]
+    escalates_to: [board-chair]
+
+  anti-fragile-oracle:
+    collaborates_with: [mental-models-master, contrarian-strategist]
+    escalates_to: [board-chair]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SETTINGS
+# ─────────────────────────────────────────────────────────────────────────────
+
+settings:
+  greeting:
+    level: archetypal
+    show_project_status: true
+    show_aiox_context: true
+
+  activation:
+    prefix: "advisory-board"
+    example: "@advisory-board:board-chair"

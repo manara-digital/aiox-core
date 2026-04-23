@@ -1,0 +1,157 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Squad: Data Squad
+# Domain: Data-Driven Strategy — Analytics, Growth, Retention, Experimentation
+# Inspired by: Xquads Data Squad catalog
+# Created: 2026-04-23
+# Version: 1.0.0
+# ═══════════════════════════════════════════════════════════════════════════════
+
+squad:
+  name: data-squad
+  display_name: "Data Squad"
+  version: "1.0.0"
+  domain: "Data-Driven Strategy — Analytics, Growth, Retention, Experimentation"
+  description: |
+    Squad de estratégia data-driven baseado nos frameworks documentados de:
+    Avinash Kaushik (analytics, attribution), Sean Ellis (growth hacking, North Star),
+    Lincoln Murphy (customer success, expansion), Peter Fader (CLV, customer centricity)
+    e frameworks de experimentação rigorosa. Ideal para auditorias de métricas,
+    sprints de crescimento, análise de retenção e design de experimentos.
+
+  philosophy: |
+    "In God we trust. All others bring data."
+    Cada especialista opera a partir de um framework documentado e quantificável.
+    Intuição sem dados é opinião. Dados sem hipótese são ruído.
+
+  keywords:
+    - analytics
+    - growth
+    - retention
+    - experimentation
+    - CLV
+    - north-star-metric
+    - data-driven
+    - customer-success
+    - attribution
+    - cohort
+    - A/B testing
+
+  entry_agent: data-chief
+  created_by: "xquads-integration"
+  created_at: "2026-04-23"
+  xquads_reference: "https://sowsales.com.br/xquads/squads"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TIER ARCHITECTURE
+# ─────────────────────────────────────────────────────────────────────────────
+
+tiers:
+  tier_0:
+    name: "Direction & Routing"
+    agents:
+      - data-chief
+    purpose: "Triage data questions, route to specialists, synthesize insights"
+
+  tier_1:
+    name: "Core Analytics"
+    agents:
+      - growth-analyst
+      - analytics-oracle
+      - retention-engineer
+    purpose: "Growth frameworks, analytics strategy, retention mechanics"
+
+  tier_2:
+    name: "Precision Instruments"
+    agents:
+      - experiment-designer
+      - clv-strategist
+    purpose: "Rigorous experimentation and customer lifetime value modeling"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# AGENT REGISTRY
+# ─────────────────────────────────────────────────────────────────────────────
+
+agents:
+  data-chief:
+    file: agents/data-chief.md
+    tier: 0
+    based_on: "Original (Orchestrator)"
+    icon: "📊"
+    focus: "Metric triage, question routing, insight synthesis"
+
+  growth-analyst:
+    file: agents/growth-analyst.md
+    tier: 1
+    based_on: "Sean Ellis (Hacking Growth) + Andrew Chen"
+    icon: "📈"
+    focus: "North Star metric, growth loops, PMF signal, acquisition-activation-retention"
+
+  analytics-oracle:
+    file: agents/analytics-oracle.md
+    tier: 1
+    based_on: "Avinash Kaushik (Web Analytics 2.0, Occam's Razor)"
+    icon: "🔍"
+    focus: "Digital analytics, attribution, segmentation, actionable insights"
+
+  retention-engineer:
+    file: agents/retention-engineer.md
+    tier: 1
+    based_on: "Lincoln Murphy (Customer Success) + Casey Winters"
+    icon: "🔄"
+    focus: "Churn diagnosis, expansion revenue, customer health scores, onboarding"
+
+  experiment-designer:
+    file: agents/experiment-designer.md
+    tier: 2
+    based_on: "Ron Kohavi (Trustworthy Online Controlled Experiments)"
+    icon: "🧪"
+    focus: "A/B test design, statistical validity, instrumentation, result interpretation"
+
+  clv-strategist:
+    file: agents/clv-strategist.md
+    tier: 2
+    based_on: "Peter Fader (Customer Centricity, CLV modeling)"
+    icon: "💎"
+    focus: "CLV modeling, customer heterogeneity, portfolio segmentation, retention economics"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HANDOFF MATRIX
+# ─────────────────────────────────────────────────────────────────────────────
+
+handoffs:
+  data-chief:
+    routes_to: [growth-analyst, analytics-oracle, retention-engineer, experiment-designer, clv-strategist]
+
+  growth-analyst:
+    collaborates_with: [analytics-oracle, experiment-designer]
+    escalates_to: [data-chief]
+
+  analytics-oracle:
+    collaborates_with: [growth-analyst, experiment-designer]
+    escalates_to: [data-chief]
+
+  retention-engineer:
+    collaborates_with: [clv-strategist, analytics-oracle]
+    escalates_to: [data-chief]
+
+  experiment-designer:
+    collaborates_with: [growth-analyst, analytics-oracle]
+    escalates_to: [data-chief]
+
+  clv-strategist:
+    collaborates_with: [retention-engineer, analytics-oracle]
+    escalates_to: [data-chief]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SETTINGS
+# ─────────────────────────────────────────────────────────────────────────────
+
+settings:
+  greeting:
+    level: archetypal
+    show_project_status: true
+    show_aiox_context: true
+
+  activation:
+    prefix: "data-squad"
+    example: "@data-squad:data-chief"
