@@ -1,0 +1,86 @@
+# ============================================================================
+# Workflow: Full Board Session
+# Squad: advisory-board
+# Version: 1.0.0
+# Purpose: Convene all counselors on a strategic question and synthesize counsel
+# ============================================================================
+
+workflow:
+  id: wf-board-session
+  name: "Full Board Session"
+  version: "1.0.0"
+  description: |
+    Structured board session that routes a strategic question to all relevant
+    counselors, collects independent perspectives, and synthesizes into a
+    unified recommendation with dissenting views noted.
+
+  trigger: "*board-session"
+  entry_agent: board-chair
+  estimated_duration: "15-30 minutes"
+
+phases:
+
+  - id: phase_0
+    name: "Question Framing"
+    agent: board-chair
+    description: "Clarify the decision, its stakes, and the information available."
+    steps:
+      - "Elicit the strategic question from the user"
+      - "Identify the decision type: investment, product, people, market, operational"
+      - "Confirm stakes: reversible vs. irreversible, scale of impact"
+      - "Route to relevant counselors based on decision type"
+    outputs:
+      - decision_type: "string"
+      - stakes_level: "low | medium | high | existential"
+      - counselors_engaged: "array"
+    checkpoint:
+      gate: "Decision clearly framed with stakes identified"
+
+  - id: phase_1
+    name: "Independent Counsel"
+    depends_on: [phase_0]
+    parallel: true
+    description: "Each counselor gives independent perspective — no groupthink."
+    sub_phases:
+      - id: phase_1a
+        name: "Principles Analysis"
+        agent: first-principles-advisor
+        description: "Root cause + systematic principles view"
+      - id: phase_1b
+        name: "Mental Models Analysis"
+        agent: mental-models-master
+        description: "Cross-disciplinary inversion + latticework view"
+      - id: phase_1c
+        name: "Contrarian Analysis"
+        agent: contrarian-strategist
+        description: "What everyone else is getting wrong"
+      - id: phase_1d
+        name: "Network Analysis"
+        agent: network-leverage-advisor
+        description: "Network effects, leverage points, flywheel"
+      - id: phase_1e
+        name: "Risk Analysis"
+        agent: anti-fragile-oracle
+        description: "Tail risks, fragility, barbell design"
+
+  - id: phase_2
+    name: "Synthesis & Recommendation"
+    agent: board-chair
+    depends_on: [phase_1]
+    description: "Synthesize all counsel into actionable recommendation."
+    steps:
+      - "Identify areas of agreement across counselors"
+      - "Note dissenting views and their strongest arguments"
+      - "Generate primary recommendation with confidence level"
+      - "List top 3 risks to the recommendation"
+      - "Propose decision criteria for monitoring"
+    outputs:
+      - recommendation: "string"
+      - confidence: "low | medium | high"
+      - dissenting_views: "array"
+      - monitoring_criteria: "array"
+
+completion_criteria:
+  - "All engaged counselors have contributed"
+  - "Recommendation with confidence level produced"
+  - "Dissenting views documented"

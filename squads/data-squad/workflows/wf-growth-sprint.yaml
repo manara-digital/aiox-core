@@ -1,0 +1,76 @@
+# ============================================================================
+# Workflow: Growth Sprint
+# Squad: data-squad
+# Version: 1.0.0
+# Purpose: Structured weekly growth sprint from audit to experiment execution
+# ============================================================================
+
+workflow:
+  id: wf-growth-sprint
+  name: "Growth Sprint"
+  version: "1.0.0"
+  description: |
+    One-week growth sprint cycle: audit metrics, identify the biggest growth lever,
+    design top experiments, and deliver a prioritized test backlog.
+
+  trigger: "*growth-sprint"
+  entry_agent: data-chief
+  estimated_duration: "20-40 minutes"
+
+phases:
+
+  - id: phase_0
+    name: "Context Collection"
+    agent: data-chief
+    description: "Collect current metrics context and define sprint goal."
+    steps:
+      - "Collect: North Star metric current value + trend"
+      - "Collect: AARRR funnel current conversion rates"
+      - "Define sprint focus: acquire / activate / retain / expand"
+    outputs:
+      - sprint_focus: "string"
+      - baseline_metrics: "object"
+
+  - id: phase_1
+    name: "Parallel Analysis"
+    depends_on: [phase_0]
+    parallel: true
+    sub_phases:
+      - id: phase_1a
+        name: "Growth Audit"
+        agent: growth-analyst
+        task: tasks/growth-audit.md
+        description: "Identify biggest leaks in the growth funnel"
+      - id: phase_1b
+        name: "Retention Check"
+        agent: retention-engineer
+        task: tasks/retention-analysis.md
+        description: "Check retention health and expansion signal"
+
+  - id: phase_2
+    name: "Experiment Design"
+    agent: experiment-designer
+    depends_on: [phase_1]
+    task: tasks/experiment-design.md
+    description: "Design top 3 experiments for the sprint based on audit findings."
+    outputs:
+      - experiments: "array of 3 experiment designs with hypothesis + metrics + sample size"
+
+  - id: phase_3
+    name: "Sprint Backlog"
+    agent: data-chief
+    depends_on: [phase_2]
+    description: "Synthesize into a prioritized sprint backlog."
+    steps:
+      - "ICE score each experiment"
+      - "Rank by ICE score"
+      - "Assign owners and timelines"
+      - "Define success criteria for the sprint"
+    outputs:
+      - sprint_backlog: "ranked list of experiments with ICE scores"
+
+completion_criteria:
+  - "Growth audit completed"
+  - "Retention check completed"
+  - "3 experiment designs produced"
+  - "Sprint backlog prioritized and ready"

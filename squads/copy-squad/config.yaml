@@ -1,0 +1,156 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Squad: Copy Squad
+# Domain: Elite Copywriting — Direct Response, Email, Offer Engineering
+# Inspired by: Xquads Copy Squad catalog
+# Created: 2026-04-23
+# Version: 1.0.0
+# ═══════════════════════════════════════════════════════════════════════════════
+
+squad:
+  name: copy-squad
+  display_name: "Copy Squad"
+  version: "1.0.0"
+  domain: "Elite Copywriting — Direct Response, Email, Offer Engineering"
+  description: |
+    Squad de copywriting baseado nos frameworks documentados dos maiores copywriters
+    da história: Gary Halbert (direct mail/headlines), Eugene Schwartz (desire levels),
+    Gary Bencivenga (persuasion/email), David Ogilvy (brand+DR) e Russell Brunson
+    (funnels/VSL). Ideal para landing pages, emails, ofertas, headlines e campanhas.
+
+  philosophy: |
+    "The most valuable skill in business is the ability to write words that sell."
+    Cada especialista opera a partir de um framework documentado. O copy não é arte —
+    é engenharia de persuasão. Cada palavra tem um trabalho a fazer.
+
+  keywords:
+    - copywriting
+    - direct-response
+    - email
+    - offer
+    - headline
+    - funnel
+    - VSL
+    - persuasion
+    - conversion
+    - sales-letter
+    - hook
+
+  entry_agent: copy-chief
+  created_by: "xquads-integration"
+  created_at: "2026-04-23"
+  xquads_reference: "https://sowsales.com.br/xquads/squads"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TIER ARCHITECTURE
+# ─────────────────────────────────────────────────────────────────────────────
+
+tiers:
+  tier_0:
+    name: "Direction & Routing"
+    agents:
+      - copy-chief
+    purpose: "Triage copy requests, route to specialists, maintain voice consistency"
+
+  tier_1:
+    name: "Core Craft"
+    agents:
+      - direct-response-master
+      - offer-engineer
+      - email-architect
+    purpose: "Deep craft in DR, offer design, and email persuasion"
+
+  tier_2:
+    name: "Distribution & Funnel"
+    agents:
+      - hook-specialist
+      - funnel-writer
+    purpose: "Top-of-funnel hooks and full-funnel copy architecture"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# AGENT REGISTRY
+# ─────────────────────────────────────────────────────────────────────────────
+
+agents:
+  copy-chief:
+    file: agents/copy-chief.md
+    tier: 0
+    based_on: "Original (Orchestrator)"
+    icon: "✍️"
+    focus: "Copy direction, routing, brief interpretation, voice consistency"
+
+  direct-response-master:
+    file: agents/direct-response-master.md
+    tier: 1
+    based_on: "Gary Halbert + Claude Hopkins (Scientific Advertising)"
+    icon: "📬"
+    focus: "Headlines, direct mail logic, long-form sales letters, urgency"
+
+  offer-engineer:
+    file: agents/offer-engineer.md
+    tier: 1
+    based_on: "Eugene Schwartz (Breakthrough Advertising)"
+    icon: "💡"
+    focus: "Desire mapping, awareness levels, irresistible offers, big idea"
+
+  email-architect:
+    file: agents/email-architect.md
+    tier: 1
+    based_on: "Gary Bencivenga (Persuasion Equation)"
+    icon: "📧"
+    focus: "Email sequences, proof, credibility, conversion email copy"
+
+  hook-specialist:
+    file: agents/hook-specialist.md
+    tier: 2
+    based_on: "David Ogilvy + Joe Sugarman (Adweek Copywriting Handbook)"
+    icon: "🪝"
+    focus: "Attention hooks, opening lines, curiosity gaps, scroll-stoppers"
+
+  funnel-writer:
+    file: agents/funnel-writer.md
+    tier: 2
+    based_on: "Russell Brunson (DotCom Secrets, Expert Secrets)"
+    icon: "🔻"
+    focus: "Value ladder copy, VSL scripts, webinar copy, OTO/upsell pages"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HANDOFF MATRIX
+# ─────────────────────────────────────────────────────────────────────────────
+
+handoffs:
+  copy-chief:
+    routes_to: [direct-response-master, offer-engineer, email-architect, hook-specialist, funnel-writer]
+
+  direct-response-master:
+    collaborates_with: [offer-engineer, hook-specialist]
+    escalates_to: [copy-chief]
+
+  offer-engineer:
+    collaborates_with: [direct-response-master, funnel-writer]
+    escalates_to: [copy-chief]
+
+  email-architect:
+    collaborates_with: [hook-specialist, offer-engineer]
+    escalates_to: [copy-chief]
+
+  hook-specialist:
+    collaborates_with: [direct-response-master, email-architect]
+    escalates_to: [copy-chief]
+
+  funnel-writer:
+    collaborates_with: [offer-engineer, hook-specialist]
+    escalates_to: [copy-chief]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SETTINGS
+# ─────────────────────────────────────────────────────────────────────────────
+
+settings:
+  greeting:
+    level: archetypal
+    show_project_status: true
+    show_aiox_context: true
+
+  activation:
+    prefix: "copy-squad"
+    example: "@copy-squad:copy-chief"

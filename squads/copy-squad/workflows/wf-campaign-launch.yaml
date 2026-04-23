@@ -1,0 +1,75 @@
+# ============================================================================
+# Workflow: Campaign Launch Copy
+# Squad: copy-squad
+# Version: 1.0.0
+# Purpose: Full copy suite for a campaign launch — from offer to emails to ads
+# ============================================================================
+
+workflow:
+  id: wf-campaign-launch
+  name: "Campaign Launch Copy Suite"
+  version: "1.0.0"
+  description: |
+    Complete copy pipeline for a product or campaign launch. Produces:
+    offer stack, sales letter/landing page, email sequence, and hook pack for ads.
+
+  trigger: "*campaign-launch"
+  entry_agent: copy-chief
+  estimated_duration: "30-60 minutes"
+
+phases:
+
+  - id: phase_0
+    name: "Brief"
+    agent: copy-chief
+    description: "Collect and confirm the copy brief."
+    steps:
+      - "Elicit: product, audience, dream outcome, price, awareness level"
+      - "Confirm brief back to user before proceeding"
+    outputs:
+      - brief: "object with product, audience, outcome, price, awareness"
+
+  - id: phase_1
+    name: "Offer Engineering"
+    agent: offer-engineer
+    depends_on: [phase_0]
+    description: "Build the irresistible offer stack first — everything else follows from this."
+    task: tasks/craft-offer.md
+    outputs:
+      - offer_stack: "complete offer with bonuses, guarantee, price anchor"
+
+  - id: phase_2
+    name: "Core Copy Assets"
+    depends_on: [phase_1]
+    parallel: true
+    sub_phases:
+      - id: phase_2a
+        name: "Sales Letter / Landing Page"
+        agent: direct-response-master
+        task: tasks/sales-letter.md
+      - id: phase_2b
+        name: "Email Launch Sequence"
+        agent: email-architect
+        task: tasks/email-sequence.md
+      - id: phase_2c
+        name: "Hook Pack for Ads"
+        agent: hook-specialist
+        task: tasks/hook-pack.md
+
+  - id: phase_3
+    name: "Review & Polish"
+    agent: copy-chief
+    depends_on: [phase_2]
+    description: "Review all copy for voice consistency and conversion logic."
+    steps:
+      - "Check hook → desire → proof → offer → close logic in sales letter"
+      - "Confirm email sequence arc leads naturally to the offer"
+      - "Select top 3 hooks from pack"
+      - "Deliver final copy package"
+
+completion_criteria:
+  - "Offer stack complete"
+  - "Sales letter or landing page complete"
+  - "Email sequence complete"
+  - "Hook pack complete"
+  - "Voice consistency verified"

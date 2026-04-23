@@ -59,6 +59,9 @@ squads/*
 !squads/_example/
 # Published squads (whitelisted for repository)
 !squads/claude-code-mastery/
+!squads/advisory-board/
+!squads/copy-squad/
+!squads/data-squad/
 keys/
 *.secret
 *.credentials
